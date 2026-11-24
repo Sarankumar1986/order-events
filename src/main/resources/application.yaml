@@ -1,0 +1,6 @@
+spring:
+  docker:
+    compose:
+      enabled: false
+  mongodb:
+    uri: mongodb://localhost:27017/ordersdb
