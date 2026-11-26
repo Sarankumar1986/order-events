@@ -2,6 +2,7 @@ package com.saran.order_events.service;
 
 import com.saran.order_events.dto.CreateOrderRequest;
 import com.saran.order_events.dto.OrderResponse;
+import com.saran.order_events.exception.OrderNotFoundException;
 import com.saran.order_events.model.Order;
 import com.saran.order_events.model.OrderItem;
 import com.saran.order_events.model.OrderStatus;
@@ -49,6 +50,12 @@ public class OrderService {
 
     private OrderResponse sendResponse(Order saveOrder){
         return OrderResponse.response(saveOrder);
+    }
+
+    public OrderResponse getOrder(String id) {
+        return orderRepository.findById(id)
+                .map(OrderResponse::response)
+                .orElseThrow(() -> new OrderNotFoundException(id));
     }
 
 }

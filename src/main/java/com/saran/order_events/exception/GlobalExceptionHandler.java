@@ -1,7 +1,9 @@
 package com.saran.order_events.exception;
 
+import org.springframework.boot.context.config.ConfigDataNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.messaging.handler.annotation.MessageExceptionHandler;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -28,5 +30,15 @@ public class GlobalExceptionHandler {
         pd.setProperty("errors", errors);
         return pd;
 
+    }
+
+    @ExceptionHandler(OrderNotFoundException.class)
+    public ProblemDetail handleNotFound(OrderNotFoundException ex){
+
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                HttpStatus.NOT_FOUND,  ex.getMessage());
+
+        pd.setTitle("Order not found");
+        return pd;
     }
 }

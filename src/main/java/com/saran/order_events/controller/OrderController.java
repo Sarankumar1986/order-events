@@ -6,10 +6,7 @@ import com.saran.order_events.service.OrderService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/orders")
@@ -25,6 +22,14 @@ public class OrderController {
     public ResponseEntity<OrderResponse> startOrder(@Valid @RequestBody CreateOrderRequest request) {
         OrderResponse response = orderService.placeOrder(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+ //     return ResponseEntity.status(HttpStatus.CREATED).body(orderService.placeOrder(request));
+    }
+
+    @GetMapping("/{id}")
+    public OrderResponse getOrder(@PathVariable String id){
+        OrderResponse response = orderService.getOrder(id);
+        return response;
+//      return orderService.getOrder(id);
     }
 
 }
