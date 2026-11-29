@@ -10,12 +10,9 @@ import java.math.BigDecimal;
 public class OrderEventsApplication {
 
 	public static void main(String[] args) {
-
-
 //		OrderItem item = new OrderItem("SKU1", 2, new BigDecimal("3.50"));
 //		System.out.println(item);
 //		System.out.println("Price: " + item.price());
-
 		SpringApplication.run(OrderEventsApplication.class, args);
 	}
 
